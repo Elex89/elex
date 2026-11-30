@@ -139,7 +139,7 @@ let RW=40;const B={},keys={};
 let W,H,st='menu',karts=[],P,N=0,X,Y,TA,NX,NY,CV,tr=[],MM=[],TT,laps=3,cdT=0,bn=0,rt=0,camA=0,custom=null,neutral=0,gyroT=0,shown=0,AC,eo,eg,gpPrev=0;
 /* ---------- Charaktere: hier Name, Emoji, Farbe und Werte ändern ----------
    Reihenfolge = Reihenfolge im Auswahlmenü (4 pro Reihe).
-   Spalten:  Name | Emoji | Kartfarbe | Tempo | Beschleunigung | Lenkung  ||  Aussehen im 3D-Modell: Hauptfarbe | Figurtyp | (Zweitfarbe)
+   Spalten:  Name | Emoji | Kartfarbe | Tempo | Beschleunigung | Lenkung  ||  Fahrer-Kopf in der 2D-Ansicht (ohne 3D): Kopffarbe | Ohrenform | (Ohrenfarbe)
    Reserve, aktuell nicht im Spiel:
    ['Lena','👧','#ff5fa8',1,1.04,1.04,  '#ffcf4a','z'],
    ['Greta','👵','#c9a227',.96,1.08,1.1,  '#cfcfd6','b'],
@@ -664,7 +664,7 @@ const RT=new Set();
 addEventListener('pointerdown',e=>{if(st=='menu'||e.clientX<W/2||e.target.closest('#quit,#back,#menu,#res,#draw,#pause,.b:not(#bG)'))return;RT.add(e.pointerId)});
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>RT.delete(e.pointerId)));
 addEventListener('gamepadconnected',e=>$('#pad').textContent='🎮 Controller verbunden: '+e.gamepad.id.slice(0,32));
-function padS(){const l=navigator.getGamepads?navigator.getGamepads():[];for(const g of l)if(g&&g.connected){let s=Math.abs(g.axes[0])>.12?g.axes[0]:0;const bt=i=>g.buttons[i]&&(g.buttons[i].value>.2||g.buttons[i].pressed);if(bt(14))s=-1;if(bt(15))s=1;return{s,g:bt(7)||bt(0),b:bt(6)||bt(1)||bt(2),st:bt(9),y:bt(3),i:bt(5)}}return null}
+function padS(){let l=[];try{if(navigator.getGamepads)l=navigator.getGamepads()}catch(e){}for(const g of l)if(g&&g.connected){let s=Math.abs(g.axes[0])>.12?g.axes[0]:0;const bt=i=>g.buttons[i]&&(g.buttons[i].value>.2||g.buttons[i].pressed);if(bt(14))s=-1;if(bt(15))s=1;return{s,g:bt(7)||bt(0),b:bt(6)||bt(1)||bt(2),st:bt(9),y:bt(3),i:bt(5)}}return null}
 function inp(){let s=(B.R||keys.ArrowRight||keys.d?1:0)-(B.L||keys.ArrowLeft||keys.a?1:0),g=B.G||RT.size>0||keys.ArrowUp||keys.w,b=B.B||keys.ArrowDown||keys.s;
  if(sel.ctl=='gyro'){let d=gyroT-neutral;d=Math.max(-90,Math.min(90,d>180?d-360:d<-180?d+360:d));if(Math.abs(d)<2)d=0;s+=clamp(d/24,-1,1)*inv}
  const p=padS();if(p){s+=p.s;g=g||p.g;b=b||p.b}return{s:clamp(s,-1,1),g,b}}
