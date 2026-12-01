@@ -65,6 +65,17 @@ details#adv[open]>summary::after{content:'▴'}
 #res.pod .pn{padding-top:6px}#res.pod #rl{display:block;position:absolute;left:14px;top:max(12px,env(safe-area-inset-top));width:min(215px,46vw)}
 #res.pod .rw{background:none;padding:1px 0;margin:0;border-radius:0;font-size:12px;line-height:1.45;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95)}#res.pod .rw.me{background:none;font-weight:800}#res.pod .rw b{font-weight:600}#res.pod .rw.me b{font-weight:800}
 #res.pod .big{display:inline-block;width:calc(50% - 5px);margin-top:10px;padding:13px}#res.pod #again{margin-right:6px}
+details#tune{margin-top:14px}
+details#tune>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;color:var(--mu);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+details#tune>summary::-webkit-details-marker{display:none}
+details#tune>summary small{flex:1;text-align:right;font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:500;opacity:.8}
+details#tune>summary::after{content:'▾';font-size:13px}details#tune[open]>summary::after{content:'▴'}
+.tg{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600}
+.tg button{border:0;background:none;color:var(--mu);font:600 12px -apple-system,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;padding:4px 2px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+.tr .tv{display:flex;align-items:center;gap:6px}
+.tr .tv b{min-width:64px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}.tr .tv b.chg{color:#8ea2ff}
+.tb{width:36px;height:34px;border:0;border-radius:10px;background:var(--card);color:var(--tx);font:700 18px/1 -apple-system,system-ui,sans-serif}
 </style></head><body><div id="ld"><div class="lt">KART <span>RUSH</span></div><div class="lb"><i></i></div><div class="ls">Lade 3D-Engine …</div></div>
 <canvas id="g3"></canvas><div id="vg"></div><canvas id="g"></canvas>
 <button id="quit" hidden>❚❚</button>
@@ -73,7 +84,7 @@ details#adv[open]>summary::after{content:'▴'}
 <div id="menu"><button id="hbtn">?</button><div class="pn">
 <h1>KART <span>RUSH</span></h1>
 <div class="hint">Tipp: Handy quer halten.</div>
-<h2>Spieler</h2><div id="pls" class="row"></div><div class="hint">Rekorde werden pro Spieler gespeichert.</div>
+<h2>Spieler</h2><div id="pls" class="row"></div><div class="hint">Rekorde und Einstellungen werden pro Spieler gespeichert.</div>
 <h2>Modus</h2><div id="md" class="row"></div><div class="hint" id="mdh"></div>
 <h2>Charakter</h2><div id="chars" class="grid"></div>
 <div class="lgd"><div class="c"><small>Beispiel</small><i style="background:linear-gradient(90deg,#6f8bff 80%,#2a3050 0)"></i><i style="background:linear-gradient(90deg,#6f8bff 45%,#2a3050 0)"></i><i style="background:linear-gradient(90deg,#6f8bff 65%,#2a3050 0)"></i></div><div class="hint" style="margin:0"><b>Oberer Strich:</b> Höchsttempo<br><b>Mittlerer Strich:</b> Beschleunigung<br><b>Unterer Strich:</b> Lenkung<br>Je länger der blaue Teil, desto besser.</div></div>
@@ -92,6 +103,7 @@ details#adv[open]>summary::after{content:'▴'}
 <h2>Spurhalteassistent</h2><div id="la" class="row"></div><div class="hint">Hilft beim Spurhalten – ideal für kleine Fahrer.</div>
 <h2>Geisterfahrer</h2><div id="gs" class="row"></div><div class="hint">Zeigt deinen schnellsten Lauf dieser Strecke als durchsichtiges Kart. Nur bei Rekord-Rennen (ohne Spurhilfe, nicht auf eigenen Strecken).</div>
 <h2>Sound</h2><div class="row"><label class="c"><input type="checkbox" id="mu" checked> 🎵 Musik</label><label class="c"><input type="checkbox" id="fx" checked> 💥 Effekte &amp; Ansagen</label><label class="c"><input type="checkbox" id="mo" checked> 🏎️ Motor</label></div><div class="hint">Effekte: Items, Treffer, Boost, Sprung, Zählpiepser und Ansagen.</div>
+<details id="tune"><summary>Feinabstimmung <small>Tempo · Gegner · Effekte</small></summary><div id="tn"></div><button class="c" id="tnall" style="margin-top:14px">Alles zurücksetzen</button></details>
 </details>
 <div class="hint" id="pad">🎮 Bluetooth-Controller: einfach verbinden und eine Taste drücken – er wird automatisch erkannt (Stick/Steuerkreuz = lenken, A/RT = Gas, B/LT = Bremse).</div>
 <div id="gobar"><button class="big" id="go">Rennen starten</button></div>
@@ -112,6 +124,7 @@ details#adv[open]>summary::after{content:'▴'}
 <div class="hl"><b>🎈 Ballon-Battle:</b> Arena-Kampf mit Items aus den ?-Boxen. Jeder hat 3 Ballons, jeder Treffer pustet einen weg. Wer keinen mehr hat, ist raus. Es gibt vier Arenen: Wiese, Wüste mit Sand, Dschungel mit Fluss und Brücken sowie eine mit Verstecken.</div>
 <div class="hl"><b>🎯 Chaos-Treffer:</b> Wie der Chaos-Cup mit Items, aber Punkte gibt es nur für Treffer: Jede Schildkröte, Rakete, Banane oder Bombe, die einen anderen trifft, bringt 10 Punkte. Wer nach den Runden die meisten hat, gewinnt.</div>
 <h2>Mehr</h2>
+<div class="hl"><b>🎛️ Feinabstimmung:</b> Unter „Erweitert“ lassen sich Tempo, Gegner, Zeitlupe, Ballons u. v. m. einstellen. Die Werte (und alle anderen Einstellungen) werden pro Spieler gemerkt.</div>
 <div class="hl"><b>👻 Geisterfahrer:</b> Dein schnellster Lauf fährt als durchsichtiges Kart mit (ein- und ausschaltbar unter „Erweitert“).</div>
 <div class="hl"><b>💨 Windschatten:</b> Fährst du dicht hinter einem Gegner, wirst du schneller – die Speed-Linien zeigen es. Das gilt nur für dich, die Gegner profitieren nicht davon.</div>
 <div class="hl"><b>📲 Als App:</b> In Safari auf „Teilen“ und „Zum Home-Bildschirm“ tippen – dann startet das Spiel im Vollbild ohne Browserleiste.</div>
@@ -206,6 +219,7 @@ const CFG={
  hitPts:10,                     /* Punkte pro Treffer */
  minOppHits:2                   /* Mindestanzahl Gegner */
 };
+const CFG0=JSON.parse(JSON.stringify(CFG));   /* Original-Werte (für „Zurücksetzen“) */
 const SV=()=>MD==4||MD==5;       /* Überlebens-Modi: Ausscheidung und Ballon-Battle */
 
 const $=s=>document.querySelector(s),cv=$('#g'),cx=cv.getContext('2d'),dc=$('#dc'),dx2=dc.getContext('2d');
@@ -274,13 +288,14 @@ function ui(){
  $('#pls').innerHTML=['',...plist()].map(n=>`<button class="c${sel.pn==n?' on':''}" data-k="pn" data-n="${n}">${n?'👤 '+n:'Ohne Namen'}</button>`).join('')+'<button class="c" id="pnew">＋ Neu</button>'+(sel.pn?'<button class="c" id="pdel">🗑</button>':'');
  $('#gs').innerHTML=[['Aus',0],['An',1]].map(a=>`<button class="c${sel.gs==a[1]?' on':''}" data-k="gs" data-i="${a[1]}">${a[0]}</button>`).join('');
  {const e=$('#lb');e.textContent='';if(sel.md!=4&&sel.md!=5&&sel.tr!=CUS&&plist().length){const sc=sel.md==1||sel.md==3||sel.md==6,rows=[];for(const n of['',...plist()]){const v=hg(kT(),n);if(v!=null)rows.push([n||'Ohne Namen',v])}rows.sort((a,b)=>sc?b[1]-a[1]:a[1]-b[1]);if(rows.length)e.textContent='🏅 '+rows.slice(0,4).map(r=>r[0]+' '+(sc?r[1]:ft(r[1]).replace('.',','))).join(' · ')}}
- selSave();
+ tuneUI();selSave();
 }
-$('#menu').onclick=e=>{const b=e.target.closest('[data-k]');if(e.target.closest('#pnew')){addPlayer();return}if(e.target.closest('#pdel')){delPlayer();return}if(!b)return;const k=b.dataset.k,i=b.dataset.i;sel[k]=(k=='ctl')?i:k=='pn'?(b.dataset.n||''):+i;if(k=='tr'&&sel.tr==CUS)openDraw();ui()};
+$('#menu').onclick=e=>{const tb=e.target.closest('[data-t],[data-tg],#tnall');if(tb){tuneBtn(tb);return}const b=e.target.closest('[data-k]');if(e.target.closest('#pnew')){addPlayer();return}if(e.target.closest('#pdel')){delPlayer();return}if(!b)return;const k=b.dataset.k,i=b.dataset.i;sel[k]=(k=='ctl')?i:k=='pn'?(b.dataset.n||''):+i;if(k=='pn')loadProf();if(k=='tr'&&sel.tr==CUS)openDraw();ui()};
 
 /* ---------- Menü-Auswahl merken ---------- */
 const SELK=['ch','tr','lp','ctl','cc','md','no','wx','la','cu','ex','df','gs','ar'];
-function selSave(){try{const d={};SELK.forEach(k=>d[k]=sel[k]);d.inv=$('#inv').checked?1:0;d.pn=sel.pn;localStorage.setItem('kr_sel',JSON.stringify(d))}catch(e){}}
+const PRK='krp|';
+function selSave(){try{const d={};SELK.forEach(k=>d[k]=sel[k]);d.inv=$('#inv').checked?1:0;d.t=tuneDiff();localStorage.setItem(PRK+sel.pn,JSON.stringify(d));localStorage.setItem('kr_sel',JSON.stringify({pn:sel.pn}))}catch(e){}}
 $('#inv').onchange=selSave;
 
 /* ---------- Strecke zeichnen ---------- */
@@ -857,7 +872,7 @@ const PLK='kr_pl';
 function plist(){try{const a=JSON.parse(localStorage.getItem(PLK)||'[]');return Array.isArray(a)?a.filter(x=>typeof x=='string').slice(0,12):[]}catch(e){return[]}}
 function plsave(a){try{localStorage.setItem(PLK,JSON.stringify(a))}catch(e){}}
 function addPlayer(){let n=prompt('Name des Spielers (max. 12 Zeichen):','');if(n==null)return;n=n.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,12);if(!n)return;const a=plist();if(!a.includes(n)&&a.length<12){a.push(n);plsave(a)}sel.pn=n;ui()}
-function delPlayer(){if(!sel.pn||!confirm('Spieler „'+sel.pn+'“ mit allen Rekorden löschen?'))return;const n=sel.pn;try{const d=JSON.parse(localStorage.getItem('kr')||'{}');for(const k in d)if(k.startsWith('@'+n+'|'))delete d[k];localStorage.setItem('kr',JSON.stringify(d));Object.keys(localStorage).filter(k=>k.startsWith('krg|@'+n+'|')).forEach(k=>localStorage.removeItem(k))}catch(e){}plsave(plist().filter(x=>x!=n));sel.pn='';ui()}
+function delPlayer(){if(!sel.pn||!confirm('Spieler „'+sel.pn+'“ mit allen Rekorden löschen?'))return;const n=sel.pn;try{const d=JSON.parse(localStorage.getItem('kr')||'{}');for(const k in d)if(k.startsWith('@'+n+'|'))delete d[k];localStorage.setItem('kr',JSON.stringify(d));Object.keys(localStorage).filter(k=>k.startsWith('krg|@'+n+'|')).forEach(k=>localStorage.removeItem(k));localStorage.removeItem(PRK+n)}catch(e){}plsave(plist().filter(x=>x!=n));sel.pn='';loadProf();ui()}
 
 /* Home-Bildschirm / Bildschirm wach halten */
 async function wake(){try{if('wakeLock' in navigator&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
@@ -963,6 +978,44 @@ function arenaBuild(){const d=ARDEF[sel.ar]||ARDEF[0];
   else if(v.t=='water'){const m=new THREE.Mesh(GEO.box,watM);m.scale.set(v.l,.3,v.w);m.position.set(v.x,.08,-v.y);m.rotation.y=v.a;SC.add(m)}
   else if(v.t=='bridge'){box(v.l,.35,v.w,v.x,.25,-v.y,'#8a5a2b',v.a,false);const c=Math.cos(v.a),s=Math.sin(v.a);for(const sd of[-1,1])box(v.l,1.3,.7,v.x+(-s)*sd*v.w/2,.9,-(v.y+c*sd*v.w/2),'#6b4423',v.a)}}}
 
+/* ---------- Einstellungen pro Spieler ---------- */
+function applyProf(d){if(!d)return;const MX={ch:CH.length-1,tr:TH.length-1,cc:2,md:6,no:7,wx:2,la:3,cu:CUPS.length,ex:1,df:2,gs:1,ar:3};
+ for(const k in MX)if(Number.isInteger(d[k])&&d[k]>=0&&d[k]<=MX[k])sel[k]=d[k];
+ if(d.tr===CUS&&custom)sel.tr=CUS;
+ if([1,2,3,5,8].includes(d.lp))sel.lp=d.lp;
+ if(d.ctl=='classic'||d.ctl=='gyro')sel.ctl=d.ctl;
+ $('#inv').checked=!!d.inv;tuneApply(d.t)}
+function loadProf(){try{const r=localStorage.getItem(PRK+sel.pn);if(r)applyProf(JSON.parse(r))}catch(e){}}
+
+/* ---------- Feinabstimmung im Menü ---------- */
+const LV=['Leicht','Mittel','Schwer'],MTN=['Eco','Sport','Turbo'];
+const fm={p0:v=>Math.round(v*100)+' %',p1:v=>(v*100).toFixed(1).replace('.',',')+' %',i:v=>String(Math.round(v)),px:v=>Math.round(v)+' px',sec:v=>v.toFixed(1).replace('.',',')+' s',s0:v=>Math.round(v)+' s',d2:v=>v.toFixed(2).replace('.',',')};
+const TUNE=[
+ {g:'Motor (Höchsttempo)',r:[
+  ...MTN.map((n,i)=>({k:'motor',i,n,min:50,max:220,st:5,f:'i'}))]},
+ {g:'Gegner: Tempo',r:LV.map((n,i)=>({k:'aiSpeed',i,n,min:.8,max:1.3,st:.005,f:'p1'}))},
+ {g:'Gegner: Kurvenbremse (1 = stark)',r:LV.map((n,i)=>({k:'aiCurve',i,n,min:.2,max:1.5,st:.05,f:'d2'}))},
+ {g:'Gegner: bremsen, wenn sie vorn liegen',r:LV.map((n,i)=>({k:'aiRubberMin',i,n,min:0,max:.4,st:.01,f:'p0'}))},
+ {g:'Gegner: Aufholen, wenn sie hinten liegen',r:[{k:'aiRubberMax',n:'Tempo-Plus (max.)',min:1,max:1.3,st:.01,f:'p0'}]},
+ {g:'Windschatten (nur du)',r:[{k:'slipBoost',n:'Tempo-Plus',min:0,max:.3,st:.01,f:'p0'},{k:'slipAccel',n:'Zusatz-Schub',min:0,max:100,st:2,f:'i'},{k:'slipMax',n:'Reichweite',min:8,max:80,st:2,f:'px'}]},
+ {g:'Zielkamera und Podest',r:[{k:'slowFactor',n:'Zeitlupen-Tempo',min:.1,max:1,st:.05,f:'p0'},{k:'slowTime',n:'Zeitlupe',min:0,max:4,st:.1,f:'sec'},{k:'slowTimeClose',n:'Zeitlupe (knapp)',min:0,max:5,st:.1,f:'sec'},{k:'podCardAfter',n:'Ergebnis nach',min:1,max:8,st:.5,f:'sec'}]},
+ {g:'Rempler',r:[{k:'bumpSparks',n:'Funken',min:0,max:20,st:1,f:'i'}]},
+ {g:'Ausscheidung',r:[{k:'elimFirst',n:'Erster Rauswurf nach',min:5,max:60,st:1,f:'s0'},{k:'elimEvery',n:'Danach alle',min:5,max:60,st:1,f:'s0'}]},
+ {g:'Ballon-Battle',r:[{k:'balloons',n:'Ballons pro Kart',min:1,max:5,st:1,f:'i'},{k:'sandCap',n:'Tempo im Sand',min:.2,max:1,st:.02,f:'p0'},{k:'waterCap',n:'Tempo im Wasser',min:.1,max:1,st:.02,f:'p0'}]},
+ {g:'Chaos-Treffer',r:[{k:'hitPts',n:'Punkte pro Treffer',min:1,max:50,st:1,f:'i'}]}
+];
+const tGet=(k,i)=>i==null?CFG[k]:CFG[k][i],tDef=(k,i)=>i==null?CFG0[k]:CFG0[k][i];
+function tSet(k,i,v){if(i==null)CFG[k]=v;else CFG[k][i]=v}
+function tuneUI(){const e=$('#tn');if(!e)return;e.innerHTML=TUNE.map((G,gi)=>`<div class="tg"><span>${G.g}</span><button data-tg="${gi}">↺</button></div>`+G.r.map((r,ri)=>{const v=tGet(r.k,r.i);return`<div class="tr"><span>${r.n}</span><span class="tv"><button class="tb" data-t="${gi}.${ri}" data-d="-1">−</button><b class="${v!==tDef(r.k,r.i)?'chg':''}">${fm[r.f](v)}</b><button class="tb" data-t="${gi}.${ri}" data-d="1">+</button></span></div>`}).join('')).join('')}
+function tuneBtn(b){if(b.id=='tnall'||b.dataset.tg!=null){const gs=b.dataset.tg!=null?[TUNE[+b.dataset.tg]]:TUNE;for(const G of gs)for(const r of G.r)tSet(r.k,r.i,tDef(r.k,r.i))}
+ else{const[gi,ri]=b.dataset.t.split('.').map(Number),r=TUNE[gi].r[ri],v=clamp(Math.round((tGet(r.k,r.i)+(+b.dataset.d)*r.st)*1000)/1000,r.min,r.max);tSet(r.k,r.i,v)}
+ ui()}
+function tuneDiff(){const t={};for(const k in CFG0){if(Array.isArray(CFG0[k])){if(CFG[k].some((v,i)=>v!==CFG0[k][i]))t[k]=CFG[k].slice()}else if(CFG[k]!==CFG0[k])t[k]=CFG[k]}return t}
+function tuneApply(t){for(const k in CFG0)CFG[k]=Array.isArray(CFG0[k])?CFG0[k].slice():CFG0[k];if(!t||typeof t!='object')return;
+ const lim={};for(const G of TUNE)for(const r of G.r)lim[r.k]=r;
+ const ok=(k,v)=>typeof v=='number'&&isFinite(v)?(lim[k]?clamp(v,lim[k].min,lim[k].max):v):null;
+ for(const k in t){if(!(k in CFG0))continue;if(Array.isArray(CFG0[k])){if(Array.isArray(t[k]))t[k].forEach((v,i)=>{const x=ok(k,v);if(x!=null&&i<CFG[k].length)CFG[k][i]=x})}else{const x=ok(k,t[k]);if(x!=null)CFG[k]=x}}}
+
 /* Ausscheidung + Ballon-Battle */
 function near(k){let t=null,b=1e9;for(const o of karts)if(o!=k&&!o.out){const d=Math.hypot(o.x-k.x,o.y-k.y);if(d<b){b=d;t=o}}return t}
 function boomFx(k,n){if(R3&&SC){const y=kh(k)+3;for(let i=0;i<(n||18);i++)fpart(k.x,y,-k.y,(Math.random()-.5)*34,6+Math.random()*16,(Math.random()-.5)*34,.5+Math.random()*.4,3.2,.8,[1,.6+Math.random()*.3,.25],-30)}
@@ -997,11 +1050,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  const p=padS();if(p){if(p.st&&!gpPrev){if(!$('#menu').hidden)$('#go').click();else if(!$('#res').hidden)begin()}gpPrev=p.st}
  if(st!='menu'&&!PAUSED){const dd=dt*ts,n=Math.ceil(dd/.0201)||1;for(let i=0;i<n;i++)update(dd/n);render();mus()}}
 (function(){try{const d=JSON.parse(localStorage.getItem('kr_sel')||'null');if(!d)return;
- const MX={ch:CH.length-1,tr:TH.length-1,cc:2,md:6,no:7,wx:2,la:3,cu:CUPS.length,ex:1,df:2,gs:1,ar:3};
- for(const k in MX)if(Number.isInteger(d[k])&&d[k]>=0&&d[k]<=MX[k])sel[k]=d[k];
- if(d.tr===CUS&&custom)sel.tr=CUS;
- if([1,2,3,5,8].includes(d.lp))sel.lp=d.lp;
- if(d.ctl=='classic'||d.ctl=='gyro')sel.ctl=d.ctl;
- $('#inv').checked=!!d.inv;if(typeof d.pn=='string'&&plist().includes(d.pn))sel.pn=d.pn}catch(e){}})();
+ if(typeof d.pn=='string'&&plist().includes(d.pn))sel.pn=d.pn;
+ const r=localStorage.getItem(PRK+sel.pn);applyProf(r?JSON.parse(r):d)}catch(e){}})();
 init3d();rs();ui();requestAnimationFrame(loop);setTimeout(()=>{const l=$('#ld');if(l)l.style.display='none'},R3?400:0);
 </script></body></html>
